@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Pendaftaran Perpustakaan</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #a6c8fb; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+        .container { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 400px; }
+        h2 { text-align: center; color: #333; margin-bottom: 20px; }
+        label { font-weight: bold; display: block; margin-top: 10px; font-size: 14px; }
+        input, select, textarea { width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        .radio-group { margin-top: 5px; }
+        .radio-group label { font-weight: normal; display: inline; margin-left: 5px; }
+        .btn-group { margin-top: 20px; }
+        button { width: 100%; padding: 10px; margin-bottom: 10px; border: none; border-radius: 5px; color: white; cursor: pointer; font-weight: bold; }
+        .btn-daftar { background-color: #3498db; }
+        .btn-kosongkan { background-color: #3498db; }
+        
+        #hasilOutput { margin-top: 20px; width: 400px; background: #fff; padding: 15px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Form Pendaftaran Perpustakaan</h2>
+    <form id="pendaftaranForm">
+        <label>Nama Lengkap</label>
+        <input type="text" id="nama" required>
+
+        <label>NIS / NISN</label>
+        <input type="text" id="nis" required>
+
+        <label>Jurusan</label>
+        <select id="jurusan">
+            <option value="">-- Pilih Jurusan --</option>
+            <option value="RPL">RPL</option>
+            <option value="TKJ">TKJ</option>
+            <option value="DKV">DKV</option>
+            <option value="ANIMASI">ANIMASI</option>
+            <option value="PH">PERHOTELAN</option>
+            <option value="TG">TEKNIK GRAFIKA</option>
+        </select>
+
+        <label>Kelas</label>
+        <select id="kelas">
+            <option value="">-- Pilih Kelas --</option>
+            <option value="X">X (Sepuluh)</option>
+            <option value="XI">XI (Sebelas)</option>
+            <option value="XII">XII (Duabelas)</option>
+        </select>
+
+        <label>Jenis Kelamin</label>
+        <div class="radio-group">
+            <input type="radio" name="jk" value="Laki-laki" id="l"> <label for="l">Laki-laki</label><br>
+            <input type="radio" name="jk" value="Perempuan" id="p"> <label for="p">Perempuan</label>
+        </div>
+
+        <label>Tempat Lahir</label>
+        <input type="text" id="tempatLahir">
+
+        <label>Tanggal Lahir</label>
+        <input type="date" id="tglLahir">
+
+        <label>Alamat</label>
+        <textarea id="alamat" rows="3"></textarea>
+
+        <label>No. HP</label>
+        <input type="tel" id="nohp">
+
+        <label>Email</label>
+        <input type="email" id="email">
+
+        <div class="btn-group">
+            <button type="button" class="btn-daftar" onclick="tampilkanData()">Daftar</button>
+            <button type="reset" class="btn-kosongkan" onclick="resetForm()">Kosongkan</button>
+        </div>
+    </form>
+</div>
+
+<div id="hasilOutput">
+    <h3 style="text-align:center">Hasil Pendaftaran</h3>
+    <div id="kontenHasil"></div>
+</div>
+
+<script>
+    function tampilkanData() {
+        // Mengambil data menggunakan DOM
+        const nama = document.getElementById('nama').value;
+        const nis = document.getElementById('nis').value;
+        const jurusan = document.getElementById('jurusan').value;
+        const kelas = document.getElementById('kelas').value;
+        const jk = document.querySelector('input[name="jk"]:checked')?.value || "-";
+        const tempat = document.getElementById('tempatLahir').value;
+        const tgl = document.getElementById('tglLahir').value;
+        const alamat = document.getElementById('alamat').value;
+        const nohp = document.getElementById('nohp').value;
+        const email = document.getElementById('email').value;
+
+        // Validasi sederhana
+        if(nama === "" || nis === "") {
+            alert("Nama dan NIS wajib diisi!");
+            return;
+        }
+
+        // Menyusun tampilan hasil
+        const outputDiv = document.getElementById('hasilOutput');
+        const konten = document.getElementById('kontenHasil');
+        
+        konten.innerHTML = `
+            <hr>
+            <p><strong>Nama:</strong> ${nama}</p>
+            <p><strong>NIS:</strong> ${nis}</p>
+            <p><strong>Jurusan:</strong> ${jurusan}</p>
+            <p><strong>Kelas:</strong> ${kelas}</p>
+            <p><strong>Jenis Kelamin:</strong> ${jk}</p>
+            <p><strong>TTL:</strong> ${tempat}, ${tgl}</p>
+            <p><strong>Alamat:</strong> ${alamat}</p>
+            <p><strong>No HP:</strong> ${nohp}</p>
+            <p><strong>Email:</strong> ${email}</p>
+        `;
+
+        outputDiv.style.display = "block"; // Munculkan kotak hasil
+    }
+
+    function resetForm() {
+        document.getElementById('hasilOutput').style.display = "none";
+    }
+</script>
+
+</body>
+</html>
